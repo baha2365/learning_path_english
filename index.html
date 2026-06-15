@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Duolingo Learning Path</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="path-container" id="learningPath">
+    <!-- Level 1 (Unlocked by default) -->
+    <div class="level-node unlocked" data-level="1">
+      <button class="node-btn">1</button>
+      <span class="node-label">Basics</span>
+    </div>
+
+    <!-- Level 2 (Locked) -->
+    <div class="level-node locked" data-level="2">
+      <button class="node-btn" disabled>2</button>
+      <span class="node-label">Phrases</span>
+    </div>
+
+    <!-- Level 3 (Locked) -->
+    <div class="level-node locked" data-level="3">
+      <button class="node-btn" disabled>3</button>
+      <span class="node-label">Travel</span>
+    </div>
+
+    <!-- Level 4 (Locked) -->
+    <div class="level-node locked" data-level="4">
+      <button class="node-btn" disabled>4</button>
+      <span class="node-label">Food</span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

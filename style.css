@@ -1,0 +1,88 @@
+/* Core Layout */
+body {
+  background-color: #131f24;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  padding: 40px 0;
+}
+
+.path-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  width: 100%;
+  max-width: 400px;
+}
+
+/* Base Node Styling */
+.level-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  transition: transform 0.2s ease;
+}
+
+/* The Zig-Zag Pattern */
+.level-node:nth-child(4n+2) { transform: translateX(-50px); }
+.level-node:nth-child(4n+3) { transform: translateX(0px); }
+.level-node:nth-child(4n+4) { transform: translateX(50px); }
+.level-node:nth-child(4n+1) { transform: translateX(0px); }
+
+/* Circular Buttons */
+.node-btn {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: none;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  position: relative;
+  box-shadow: 0 6px 0 var(--shadow-color);
+  transition: all 0.1s ease;
+}
+
+.node-label {
+  color: #fff;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* State Styling */
+.level-node.unlocked .node-btn {
+  background-color: #58cc02;
+  color: white;
+  --shadow-color: #46a302;
+}
+
+.level-node.current .node-btn {
+  background-color: #84d8ff;
+  color: #fff;
+  --shadow-color: #2b92ca;
+  animation: pulse 2s infinite;
+}
+
+.level-node.locked .node-btn {
+  background-color: #3b4c56;
+  color: #afafaf;
+  --shadow-color: #202b32;
+  cursor: not-allowed;
+}
+
+/* Button Click Effect */
+.node-btn:active:not(:disabled) {
+  transform: translateY(6px);
+  box-shadow: 0 0px 0 var(--shadow-color);
+}
+
+/* Pulse animation for the active level */
+@keyframes pulse {
+  0% { box-shadow: 0 6px 0 var(--shadow-color), 0 0 0 0 rgba(132, 216, 255, 0.7); }
+  70% { box-shadow: 0 6px 0 var(--shadow-color), 0 0 0 15px rgba(132, 216, 255, 0); }
+  100% { box-shadow: 0 6px 0 var(--shadow-color), 0 0 0 0 rgba(132, 216, 255, 0); }
+}
